@@ -218,6 +218,7 @@ SCHEMA = {
             ChildRule(r"^01_material$", kind="MATERIAL",                rule_id="C010"),
             ChildRule(r"^02_problems$", kind="PROBLEMS",                rule_id="C011"),
             ChildRule(r"^03_exams$",    kind="EXAMS",                   rule_id="C012"),
+            ChildRule(r"^04_presentations$", kind="PRESENTATIONS",       rule_id="C013"),
         ),
         files=(),
     ),
@@ -335,6 +336,37 @@ SCHEMA = {
     "EXAM_REVISION": Node(
         children=(),
         files=(FileRule(r"^[a-z0-9_]+\.org$", rule_id="E070"),),
+    ),
+
+    # -------------------------- 04_presentations --------------------------- #
+    #
+    # Talks given in the course. K for talK: T is taken by scripts. One
+    # directory per talk; its slug is captured, the way Q001 captures {n},
+    # and the talk's own files repeat it. Only <slug>.org is tracked: the
+    # deck is binary, and assets/ and archive/ are local everywhere.
+
+    "PRESENTATIONS": Node(
+        children=(ChildRule(r"^(?P<slug>[a-z0-9_]+)$", kind="TALK", rule_id="K001"),),
+        files=(),
+    ),
+    "TALK": Node(
+        children=(
+            ChildRule(r"^assets$",  kind="TALK_ASSETS",  rule_id="K002"),
+            ChildRule(r"^archive$", kind="TALK_ARCHIVE", rule_id="K003"),
+        ),
+        files=(
+            FileRule(r"^{slug}\.org$",  required=True, rule_id="K010"),
+            FileRule(r"^{slug}\.pptx$",                rule_id="K011"),
+        ),
+    ),
+    "TALK_ASSETS": Node(
+        children=(),
+        files=(FileRule(r"^[a-z0-9_]+\.(png|jpe?g|org)$", rule_id="K020"),),
+    ),
+    # earlier drafts of the text and the deck
+    "TALK_ARCHIVE": Node(
+        children=(),
+        files=(FileRule(r"^[a-z0-9_]+\.(org|pptx)$", rule_id="K030"),),
     ),
 }
 

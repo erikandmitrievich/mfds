@@ -101,8 +101,9 @@ books/         reference textbooks, grouped by subject       opt     G003
 ** prompts/
 
 Facet directories mirror the course facet taxonomy, restricted to the three
-facets that exist: =01_material/=, =02_problems/=, =03_exams/= (=L001=,
-required — at least one facet directory must be present).
+facets that have prompts: =01_material/=, =02_problems/=, =03_exams/= (=L001=,
+required — at least one facet directory must be present). =04_presentations/=
+has none; its first reusable prompt widens =L001= to =0[1-4]=.
 
 #+begin_example
 prompts/
@@ -204,9 +205,10 @@ are =NN_<slug>= (=S001=, at least one required per semester): =00_steop=,
 ** Course facets — the contract
 
 #+begin_example
-01_material/    lecture and reading notes           optional   C010
-02_problems/    problem sets                        optional   C011
-03_exams/       present once the course has exams   optional   C012
+01_material/       lecture and reading notes           optional   C010
+02_problems/       problem sets                        optional   C011
+03_exams/          present once the course has exams   optional   C012
+04_presentations/  talks given in the course           optional   C013
 #+end_example
 
 No other directories at the course level. Every facet is optional, and none
@@ -364,6 +366,26 @@ place, not a =_raw/= dir: =page_NN_source.jpeg=, =ps_NN_source.pdf=. (Leading-
 underscore material PDFs =_<course>_source_NN_semester.pdf= are the unresolved
 repo-wide =_= question — out of scope here.)
 
+** 04_presentations/
+
+One directory per talk, =<slug>/= (=K001=; =K= for tal*k*, since =T= is
+taken). The slug is captured the way =Q001= captures =NN=, and the talk's own
+files must repeat it: =text/text.org=, never =text/talk.org=.
+
+#+begin_example
+04_presentations/<slug>/
+    <slug>.org            K010   required; the talk's text
+    <slug>.pptx           K011   the deck
+    assets/               K002   images and snippets on the slides
+        <name>.{png,jpg,jpeg,org}       K020
+    archive/              K003   earlier drafts
+        <name>.{org,pptx}               K030
+#+end_example
+
+Only =<slug>.org= is tracked. The deck is binary and kept local (=*.pptx= in
+=.gitignore=); =assets/= and =archive/= are local everywhere in the repository,
+=.org= files inside them included.  [UNENFORCED]
+
 * Source vs derived files   [DECIDE]
 
 - =.org= is *source* — always tracked, except two local files: the chat
@@ -455,6 +477,7 @@ SEMESTER             S001 dir  \d{2}_[a-z0-9_]+                   required
 COURSE               C010 dir  01_material
                      C011 dir  02_problems
                      C012 dir  03_exams
+                     C013 dir  04_presentations
 MATERIAL             M001 file ch_\d{2}_[a-z0-9_]+\.org
                      M002 file (?!ch_|lec_)[a-z0-9_]+\.org
                      M003 file _[a-z0-9_]+_source(_[a-z0-9_]+)?\.(pdf|ipynb)
@@ -490,4 +513,11 @@ EXAM_PREPARATION     E060 dir  assets
                      E061 file day_\d{2}\.org                     required
 EXAM_PREP_ASSETS     E062 file ps_\d{2}(_\d{2})+\.(png|gif|svg)
 EXAM_REVISION        E070 file [a-z0-9_]+\.org
+PRESENTATIONS        K001 dir  (?P<slug>[a-z0-9_]+)
+TALK                 K002 dir  assets
+                     K003 dir  archive
+                     K010 file {slug}\.org                        required
+                     K011 file {slug}\.pptx
+TALK_ASSETS          K020 file [a-z0-9_]+\.(png|jpe?g|org)
+TALK_ARCHIVE         K030 file [a-z0-9_]+\.(org|pptx)
 #+end_example
