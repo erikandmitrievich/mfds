@@ -205,13 +205,14 @@ are =NN_<slug>= (=S001=, at least one required per semester): =00_steop=,
 
 #+begin_example
 01_material/    lecture and reading notes           optional   C010
-02_problems/    problem sets                        required   C011
+02_problems/    problem sets                        optional   C011
 03_exams/       present once the course has exams   optional   C012
 #+end_example
 
-No other directories at the course level. Note the asymmetry: only
-=02_problems/= is required. A course with no notes and no exam yet is legal; a
-course with no problem sets is not.
+No other directories at the course level. Every facet is optional, and none
+exists ahead of its content: there are no placeholder files (=.gitkeep=), and
+an empty facet directory is a finding (=EMPTY=, see [[*Enforcement][Enforcement]]).
+The recipes that write into a facet create it.
 
 ** 01_material/
 
@@ -250,7 +251,9 @@ semester-2 shape is canonical.
 
 ** 02_problems/
 
-One directory per problem set, =ps_NN/= (=Q001=, at least one required). The
+One directory per problem set, =ps_NN/= (=Q001=). No rule requires one, but
+=02_problems/= admits nothing else and an empty directory is an =EMPTY=
+finding, so a =02_problems/= that exists holds at least one. The
 =NN= is captured and every file inside must repeat it — =ps_03/ps_04.org= is a
 finding, not a near-miss.
 
@@ -381,7 +384,16 @@ pass. Deciding means changing =P002=.  [UNENFORCED]
 
 =00_global/scripts/validate_structure.py= walks the tree and reports every
 directory and file that no rule admits, every required rule that matched
-nothing, and every mixed exclusive shape.
+nothing, every mixed exclusive shape, and every empty directory.
+
+*No empty directories* (=EMPTY=). Git tracks files, not directories, so an empty
+directory is local state that no clone has. The repository admits none and keeps
+no placeholder files: a directory exists because it holds something. The walker
+skips =IGNORE_DIRS= (=.git=, =__pycache__=, =node_modules=, =.venv=,
+=.ipynb_checkpoints=) and ignores =.DS_Store=, and a directory that holds only
+such entries counts as empty. The pre-commit hook checks a checkout of the
+index, which never contains an empty directory, so =EMPTY= findings come from
+=just validate= on the local tree.
 
 #+begin_example
 just validate            the normal entry point
@@ -411,8 +423,9 @@ two is stale. Regenerate rather than hand-edit.
 
 Findings are reported as =KIND/RULE=. Rule ids are unique per node, not
 globally: the exam stage vocabulary is deliberately shared between =EXAMS= and
-=EXAM_STACK=. =DIR=, =FILE= and =MIX= are synthetic ids for, respectively, an
-unexpected directory, an unexpected file, and mixed exclusive shapes.
+=EXAM_STACK=. =DIR=, =FILE=, =MIX= and =EMPTY= are synthetic ids for,
+respectively, an unexpected directory, an unexpected file, mixed exclusive
+shapes, and an empty directory.
 
 #+begin_example
 ROOT                 R001 dir  00_global                          required
@@ -440,13 +453,13 @@ HOOKS                T010 file (pre-commit|commit-msg|pre-push|prepare-commit-ms
 COURSEWORK           C001 dir  \d{2}_semester                     required
 SEMESTER             S001 dir  \d{2}_[a-z0-9_]+                   required
 COURSE               C010 dir  01_material
-                     C011 dir  02_problems                        required
+                     C011 dir  02_problems
                      C012 dir  03_exams
 MATERIAL             M001 file ch_\d{2}_[a-z0-9_]+\.org
                      M002 file (?!ch_|lec_)[a-z0-9_]+\.org
                      M003 file _[a-z0-9_]+_source(_[a-z0-9_]+)?\.(pdf|ipynb)
                      M004 file lec_\d{2}(-\d{2})?\.org
-PROBLEMS             Q001 dir  ps_(?P<n>\d{2})                    required
+PROBLEMS             Q001 dir  ps_(?P<n>\d{2})
 PS                   P001 dir  assets
                      P002 file ps_{n}\.(org|pdf)                  required
                      P003 file ps_{n}_source\.pdf

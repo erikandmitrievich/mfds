@@ -23,6 +23,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 IGNORE_DIRS = {".git", "__pycache__", "node_modules", ".venv", ".ipynb_checkpoints"}
+# Files the walker never sees: no rule admits them, no finding names them, and
+# a directory holding nothing else counts as empty (EMPTY).
+IGNORE_FILES = {".DS_Store"}
+SYNTHETIC = {"DIR", "FILE", "MIX", "EMPTY"}
 PLACEHOLDER = re.compile(r"\{([a-z_]+)\}")   # matches {n}, not \d{2}
 
 
@@ -207,10 +211,12 @@ SCHEMA = {
         children=(ChildRule(r"^\d{2}_[a-z0-9_]+$", kind="COURSE", required=True, rule_id="S001"),),
         files=(),
     ),
+    # Every facet is optional. There are no placeholders: a facet directory
+    # exists once it has content, and an empty one is an EMPTY finding.
     "COURSE": Node(
         children=(
             ChildRule(r"^01_material$", kind="MATERIAL",                rule_id="C010"),
-            ChildRule(r"^02_problems$", kind="PROBLEMS", required=True, rule_id="C011"),
+            ChildRule(r"^02_problems$", kind="PROBLEMS",                rule_id="C011"),
             ChildRule(r"^03_exams$",    kind="EXAMS",                   rule_id="C012"),
         ),
         files=(),
@@ -223,13 +229,12 @@ SCHEMA = {
             FileRule(r"^lec_\d{2}(-\d{2})?\.org$",                       rule_id="M004"),
             FileRule(r"^(?!ch_|lec_)[a-z0-9_]+\.org$",                   rule_id="M002"),
             FileRule(r"^_[a-z0-9_]+_source(_[a-z0-9_]+)?\.(pdf|ipynb)$", rule_id="M003"),
-            FileRule(r"^\.gitkeep$",                                     rule_id="M010"),
         ),
     ),
 
     "PROBLEMS": Node(
         children=(ChildRule(r"^ps_(?P<n>\d{2})$", kind="PS", rule_id="Q001"),),
-        files=(FileRule(r"^\.gitkeep$", rule_id="Q010"),),
+        files=(),
     ),
     "PS": Node(
         children=(ChildRule(r"^assets$", kind="PS_ASSETS", rule_id="P001"),),
@@ -259,7 +264,7 @@ SCHEMA = {
 
     "EXAMS": Node(
         children=_EXAM_STAGES + (_EXAM_STACK,),
-        files=(FileRule(r"^\.gitkeep$", rule_id="E002"),),
+        files=(),
         exclusive=(_STAGE_IDS, ("E001",)),
     ),
     "EXAM_STACK": Node(children=_EXAM_STAGES, files=()),
@@ -365,8 +370,9 @@ def check_schema() -> None:
         bad = sorted({i for i in ids if not i or ids.count(i) > 1})
         if bad:
             _die(f"{kind}: duplicate or empty rule_ids: {bad}")
-        if {"DIR", "FILE", "MIX"} & set(ids):
-            _die(f"{kind}: rule_id collides with a synthetic id (DIR/FILE/MIX)")
+        if SYNTHETIC & set(ids):
+            _die(f"{kind}: rule_id collides with a synthetic id "
+                 f"({'/'.join(sorted(SYNTHETIC))})")
 
         for group in node.exclusive:
             unknown = sorted(set(group) - set(ids))
@@ -419,7 +425,13 @@ def walk(dirpath: Path, kind: str, caps: dict, root: Path, out: list) -> None:
 
     entries = sorted(os.scandir(dirpath), key=lambda e: e.name)
     dirs = [e for e in entries if e.is_dir() and e.name not in IGNORE_DIRS]
-    files = [e for e in entries if e.is_file()]
+    files = [e for e in entries if e.is_file() and e.name not in IGNORE_FILES]
+
+    # emptiness: git cannot track an empty directory, so one is local-only
+    # state that a clone never has. No placeholders either: a directory exists
+    # because it holds something the schema admits.
+    if not dirs and not files:
+        out.append(Finding(fid("EMPTY"), rel(dirpath), "empty directory"))
 
     matched = set()
 
@@ -437,6 +449,9 @@ def walk(dirpath: Path, kind: str, caps: dict, root: Path, out: list) -> None:
             # hides an arbitrary subtree behind a single baselined finding.
             for sub, subdirs, subfiles in os.walk(e.path):
                 subdirs[:] = [d for d in subdirs if d not in IGNORE_DIRS]
+                subfiles = [f for f in subfiles if f not in IGNORE_FILES]
+                if not subdirs and not subfiles:
+                    out.append(Finding(fid("EMPTY"), rel(sub), "empty directory"))
                 for name in sorted(subfiles):
                     out.append(Finding(fid("DIR"), rel(Path(sub) / name),
                                        "inside unexpected directory"))
