@@ -1,0 +1,207 @@
+#+title: Text
+#+author: Erik An
+#+email: obluda2173@gmail.com
+#+date: <2026-11-16>
+#+lastmod: <2026-11-27 17:49>
+#+latex: \newpage
+#+latex_header: \setlength{\parindent}{0pt}
+#+latex_header: \setlength{\parskip}{1em}
+#+latex_header: \usepackage{amsmath}
+#+latex_header: \usepackage{amssymb}
+#+latex_header: \usepackage{mathtools}
+#+latex_header: \usepackage{amsthm}
+#+latex_header: \usepackage[margin=1in]{geometry}
+#+options: num:t tags:nil
+#+property: header-args :eval never-export
+#+startup: overview inlineimages
+#+columns: %50ITEM(Item) %8LECTURE_REF(Lecture) %34CUSTOM_ID(ID)
+
+* Slides
+
+** Today - Which came first: writing or numbers?
+
+- Show: "Chicken or egg?" → "Writing or numbers?"
+
+- Say: let the room answer, then reveal: counting first, then writing, then abstract numbers.
+
+Hello hello. Good evening everyone.
+
+** ~7500–3300 BC - Counting with clay
+
+- Show: photo of clay tokens; "a cone = a measure of grain".
+
+- Say: one token per thing, so two jars of oil were two tokens. Around 3300 BC, marks pressed into clay envelopes replaced the tokens: writing grows out of accounting. The first texts were spreadsheets.
+
+- Text gains: it holds what memory can't.
+
+** ~300 BC - Letters were numbers
+
+- Show: α = 1, β = 2, γ = 3 … ι = 10.
+
+- Say: the Greeks wrote numbers with their letters. Text and numbers shared one set of symbols.
+
+- Text gains: one set of symbols for words and numbers.
+
+** 7th century - Spaces are invented
+
+- Show: LOVEISNOWHERE
+
+- Say: "love is nowhere" or "love is now here"? Latin had been written without spaces since the 2nd century. Irish scribes, reading a language that wasn't theirs, started separating words.
+
+- Text gains: it becomes easy to read, word by word.
+
+** 1230–1551 - Addresses for search
+
+- Show: a page of a medieval concordance; "500 friars".
+
+- Say: up to 500 friars spent a decade listing where every word of the Bible appears, splitting chapters into parts A–G. In 1551 Estienne numbered the verses, reportedly because a concordance needed finer addresses.
+
+- Text gains: it can be found and cited, by hand.
+
+** 1557 - The equals sign
+
+- Show: "=" and Recorde's line: "bicause noe .2. thynges, can be moare equalle".
+
+- Say: the equals sign is about a century younger than the printing press. Math becomes something you can write and print.
+
+- Text gains: math can be written down.
+
+** 1951 - Shannon's game
+
+- Show: "The rank of a matri_"
+
+- Say: everyone guesses "x". Shannon had people guess the next letter to measure how predictable English is. You just did what a language model does.
+
+- Text gains: it can be measured.
+
+** 1963 - Every letter gets a number
+
+- Show: A = 65, a = 97 (lowercase joined in 1967). "apple" = 97 112 112 108 101 → +1 → 98 113 113 109 102 = "bqqmf".
+
+- Say: text is now literally numbers. Shifting every letter by one is just +1.
+
+- Text gains: machines can search, compare and transform it.
+
+- Callback: ~300 BC, letters were numbers.
+
+** 1986 - Two Domesday Books
+
+- Show: the Domesday Book of 1086 next to the BBC's digital Domesday Project of 1986.
+
+- Say: the 900-year-old book is still readable; the digital one was nearly lost within about 15 years because its format died. Plain text has stayed readable since the 1960s.
+
+- Text gains: plain text outlives the formats around it.
+
+** 1991 - One numbering for every script
+
+- Show: live: the bytes C3 A9 read as UTF-8 → "é"; read as Latin-1 → "Ã©".
+
+- Say: Unicode gives a number to every character of every script. Text is numbers plus an agreement about what they mean; break the agreement and you get garbage.
+
+- Text gains: every language in one shared numbering.
+
+** 2017 - Tokens again
+
+- Show: a sentence cut into tokens, each with its number; " apple" is one token, space included (check live with a tokenizer).
+
+- Say: language models read numbers, not letters, and predict the next token.
+
+- Text gains: machines can read and write it.
+
+- Callback: ~7500 BC (tokens again), 7th century (the space is glued to the word), 1951 (Shannon's game, at scale).
+
+** Today - My degree is one photo
+
+- Show: 349k words, 26k formulas = N MB; one phone photo = N MB (check both: repository_stats.py and your phone).
+
+- Say: plain text today has every gain on this timeline at once. Here's what that looks like for one degree, and the whole degree is about the size of one photo.
+
+** Today - Find anything
+
+- Show: live: search the whole degree for a theorem by its name and by its formula; insert a link to it from another course's notes.
+
+- Say: 548 definitions, theorems and lemmas, each with its own ID; my config.el functions insert links between courses by name. What took 500 friars a decade takes milliseconds.
+
+- Callback: 1230–1551.
+
+** Today - Keep every version
+
+- Show: live: git log for a year ago today ("some minor updates") next to a recent day ("solve day_02 huffman from memory"); one file as it looked on any date.
+
+- Say: 938 commits. git keeps every version of every file, and typed commit messages make the history itself searchable, for me or for a model.
+
+** Today - Check it automatically
+
+- Show: STRUCTURE.org next to validate_structure.py; .gitmessage next to validate_commits.py; the renames-per-month chart, 381 → 2; live: a commit with "some minor updates" rejected by the hook.
+
+- Say: because a program can check text, my conventions don't depend on discipline. Before I had them, there were 381 renames in one month. The rules live in code (when the spec and the validator disagree, the validator wins), git hooks run them on every commit, and the list of accepted violations can only shrink.
+
+** Today - Generate and transform it
+
+- Show: the justfile with its 21 commands; live (or recorded): a problem-sheet PDF becomes an org scaffold.
+
+- Say: one source, many outputs. Screenshots become org items, lecture audio becomes text with mlx-whisper, org exports to PDF. The PDF is an output, never the source.
+
+** Today - Write math and code in it
+
+- Show: a theorem in LaTeX next to its rendered form; a few lines of math_notation.org; a Python or Julia block in the same file.
+
+- Say: 26k formulas, all of them text. math_notation.org fixes one spelling per symbol, so every formula is written the same way for me, my scripts and the models. Code lives in the same files as the math.
+
+- Callback: 1557.
+
+** Today - Let models read and write it
+
+- Show: the prompts folder; live: a question under a theorem answered inside the notes, marked with the LLM property; the tutor's rule "you point, he solves".
+
+- Say: prompts are plain-text instructions that models follow, versioned like code. Models work this well on my notes because the notes are text. Their text is marked, and the solving stays mine.
+
+- Callback: 2017.
+
+** Today - Measure it
+
+- Show: repository_stats.py output; the growth chart from 41k to 349k words.
+
+- Say: text can be counted like any other data: words, formulas, headings, the LaTeX commands I use most. This is where the numbers on the photo slide come from.
+
+** Today - Back to the first question
+
+- Show: "Writing or numbers?"
+
+- Say: counting came first, then writing, then numbers. Over 5,000 years text gained its powers one at a time, mostly by hand. Today all of them sit in a plain text file, for anyone who keeps their work in one.
+
+* Presentation notes
+
+- [ ] I think the current bottom timeline is broken. Specifically, the space  between 2017 to 2026 is perhaps the biggest one. I assume this timelie is a logarithmic, but right now it just does not make sense because of the selected events. Lets make it linear.
+
+* To research
+
+- [X] remove the "counting -> writing -> numbers from second slide".
+
+- [X] More info on tokens.
+
+- [X] More info on ancient greece writing.
+
+- [X] More info on Irish guys with spaces.
+
+- [X] More info on bible.
+
+- [X] Update definitions count.
+
+- [X] What is "500 friars"?
+
+- [X] Change repo stats.
+
+- [X] Check .gitmessage and git hooks.
+
+- [X] Remove "· marks the space: it belongs to the token after it. Splits and ids depend on the tokenizer; check them live.".
+
+- [X] What does "run the sheet -> scaffold one" even mean?
+
+- [X] Check how many prompt files I have.
+
+- [X] Remove the "latex commands I use the most".
+
+- [X] One more slide can be added. It would be focused on saying that my mfds is just an example of how the work can be done. I in no means advertise it, the main idea of the presentation is to give a better sense of what the text is, how it is relevant for other students, and how it can be powerfully used. (not directly adopting any of my tools btw.)
+
+- [X] I also do not like the last slide. "Writing or numbers" is already answered in first slides, and "Text gained its powers one at a time, mostly by hand. Today all of them sit in a plain text file." is just cringe.
