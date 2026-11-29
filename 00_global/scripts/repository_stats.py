@@ -9,8 +9,9 @@ describing different repositories, it:
     untracked audio, build artefacts and editor droppings never leak into the
     numbers, and the size figure is the size of what is actually committed;
   * classifies paths with the validator's own vocabulary (00_global vs
-    01_coursework, the 01_material / 02_problems / 03_exams split, the exam
-    stage names), so a metric never silently drifts from a rule.
+    01_coursework, the 01_material / 02_problems / 03_exams / 04_presentations
+    split, the exam stage names), so a metric never silently drifts from a
+    rule.
 
 Run:
     just stats
@@ -136,6 +137,7 @@ def new_metrics():
         # coursework-area extras
         "lectures": 0, "chapters": 0, "material_other": 0,
         "problem_sets": set(),
+        "talks": set(),
         "extracted": 0,
         "day_files": 0, "plans": 0, "revision_files": 0, "resource_files": 0,
         "stages": set(),
@@ -283,7 +285,8 @@ def classify(parts):
     """Map a repo-relative path to (bucket, area, extra).
 
     bucket : ("course", sem, course) | ("infra", name) | ("meta",)
-    area   : "material" | "problems" | "exams" | None   (course only)
+    area   : "material" | "problems" | "exams" | "presentations" | None
+             (course only)
     extra  : dict with area-specific facts
     """
     if parts and parts[0] == GLOBAL:
@@ -316,6 +319,10 @@ def classify(parts):
             stage = next((p for p in after[1:] if p in EXAM_STAGES), None)
             extra["stage"] = stage
             extra["name"] = after[-1]
+        elif a0 == "04_presentations":
+            area = "presentations"
+            if len(after) > 1:
+                extra["talk"] = after[1]
         return ("course", sem, course), area, extra
 
     return ("meta",), None, {}
@@ -379,6 +386,9 @@ class RepoStats:
         elif area == "problems":
             if extra.get("ps"):
                 target["problem_sets"].add(extra["ps"])
+        elif area == "presentations":
+            if extra.get("talk"):
+                target["talks"].add(extra["talk"])
         elif area == "exams":
             stage = extra.get("stage")
             if stage:
@@ -429,6 +439,7 @@ def summarize(m):
         "lectures": m["lectures"], "chapters": m["chapters"],
         "material_other": m["material_other"],
         "problem_sets": len(m["problem_sets"]),
+        "talks": len(m["talks"]),
         "extracted": m["extracted"],
         "day_files": m["day_files"], "plans": m["plans"],
         "revision_files": m["revision_files"],
@@ -444,7 +455,7 @@ def add_into(acc, s):
               "display_math", "math", "math_lines", "headings", "links",
               "timestamps", "footnotes", "citations", "table_rows", "drawers",
               "done", "total_tasks", "lectures", "chapters", "problem_sets",
-              "extracted", "day_files"):
+              "talks", "extracted", "day_files"):
         acc[k] += s[k]
     acc["size_mb"] += s["size_mb"]
     for lang, c in s["code_breakdown"].items():
@@ -516,6 +527,10 @@ def report(stats: RepoStats, top: int):
             # problems
             if s["problem_sets"]:
                 print(f"    {'Problem sets:':<26} {s['problem_sets']:>6}")
+
+            # presentations
+            if s["talks"]:
+                print(f"    {'Talks:':<26} {s['talks']:>6}")
 
             # exam pipeline
             if s["stages"]:
@@ -597,6 +612,8 @@ def report(stats: RepoStats, top: int):
     print(f"  {'Headings:':<30} {grand['headings']:,}")
     print(f"  {'Lectures / chapters:':<30} {grand['lectures']} / {grand['chapters']}")
     print(f"  {'Problem sets:':<30} {grand['problem_sets']}")
+    if grand["talks"]:
+        print(f"  {'Talks:':<30} {grand['talks']}")
     if grand["extracted"]:
         print(f"  {'Extracted products:':<30} {grand['extracted']}")
     print(f"  {'Prep day files:':<30} {grand['day_files']}")

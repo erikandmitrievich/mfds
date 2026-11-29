@@ -66,7 +66,8 @@ RULES = {
 }
 
 # Content: type = facet directory, scope = course directory without NN_.
-FACETS = {"01_material": "material", "02_problems": "problems", "03_exams": "exams"}
+FACETS = {"01_material": "material", "02_problems": "problems", "03_exams": "exams",
+          "04_presentations": "presentations"}
 CONTENT_TYPES = tuple(FACETS.values())
 CONTENT_VERBS = ("scaffold", "draft", "solve", "add", "revise", "correct", "move", "remove")
 

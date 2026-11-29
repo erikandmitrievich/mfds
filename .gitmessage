@@ -28,16 +28,17 @@
 # == CONTENT: 01_coursework/ ===========================================
 # type = facet directory, scope = course directory without NN_
 #
-# H004  material   01_material/
-#       problems   02_problems/
-#       exams      03_exams/
+# H004  material        01_material/
+#       problems        02_problems/
+#       exams           03_exams/
+#       presentations   04_presentations/
 # H010  scope required; names an existing course ("just courses")
 # H012  every changed path is inside <course>/0N_<type>/
 # H011  first word is one of:
 #       scaffold   ps_NN or chapter skeleton from source
 #       draft      partial work                          -> H013
 #       solve      problem complete
-#       add        notes, q&a, paper, plan, day file
+#       add        notes, q&a, paper, plan, day file, talk
 #       revise     improve content that was already correct
 #       correct    fix a mathematical error              -> H030
 #       move       rename, renumber, relocate
