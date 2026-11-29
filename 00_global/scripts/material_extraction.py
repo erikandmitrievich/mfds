@@ -30,7 +30,9 @@ Marks, in code rather than in the prompt: every item's drawer gets
 wrote itself is dropped; an item with no drawer gets one holding only LLM.
 
 Existing CUSTOM_IDs and LECTURE_REFs are read from every .org file next to
---out, i.e. the course's 01_material/, staging file included.
+--out, i.e. the course's 01_material/, staging file included. Every course
+facet is optional, so a course may have no 01_material/ yet: the write
+creates it.
 
 Paths are resolved by the justfile; this script takes concrete paths.
 Shared helpers live in extraction_common.py.
@@ -391,6 +393,7 @@ def batch_block(org: str, n: int, now: datetime) -> str:
 def append(out: Path, block: str, now: datetime) -> None:
     """Append block to out, creating out with the standard header if absent.
     Exactly one blank line separates the block from what is already there."""
+    out.parent.mkdir(parents=True, exist_ok=True)
     if not out.exists():
         out.write_text(HEADER.format(date=f"{now:%Y-%m-%d}",
                                      time=f"{now:%H:%M}"), encoding="utf-8")
@@ -442,10 +445,6 @@ def main() -> int:
     if not args.inbox.is_dir():
         print(f"no inbox: {args.inbox}", file=sys.stderr)
         return 1
-    if not args.out.parent.is_dir():
-        print(f"no notes directory: {args.out.parent}", file=sys.stderr)
-        return 1
-
     shots = collect(args.inbox)
     refuse, warn = preflight(shots, args.force)
     used_ids, used_refs = known_items(args.out.parent)

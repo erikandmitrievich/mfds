@@ -4,14 +4,16 @@
 Sends the sheet's source PDF to the model and writes the returned org to
 ps_NN.org. The source is ps_NN_source.pdf, or, in a course whose exercises
 close each lecture handout, the handout itself; the justfile picks which. Such
-a course has no ps_NN/ before its first extraction, so the write creates it.
+a course has no ps_NN/ before its first extraction, and every course facet is
+optional, so it may have no 02_problems/ either: the write creates both.
 The system prompt is built from two Org files, each with its #+ header dropped:
 math_notation.org inside <math_notation> tags (the repository's math rules,
 which the extraction rule delegates to), followed by the ps_extraction rule.
 
 The tag vocabulary is the course's own: --tags-from names its 02_problems/, and
 the tags on the * headings of every ps_NN/ps_NN.org there go with the request
-as the list to reuse (Rule 8). --dry-run prints the list.
+as the list to reuse (Rule 8). A course with no 02_problems/ yet has no
+vocabulary. --dry-run prints the list.
 
 The output file is also where worked solutions live, so the write is guarded:
 --force lifts the plain "file exists" refusal, but a file whose ** Solution
@@ -127,10 +129,9 @@ def main() -> int:
         if not p.exists():
             print(f"no {label}: {p}", file=sys.stderr)
             return 1
-    if args.tags_from and not args.tags_from.is_dir():
-        print(f"no problems dir: {args.tags_from}", file=sys.stderr)
-        return 1
-    tags = course_tags(args.tags_from) if args.tags_from else []
+    # 02_problems/ is optional: before the first sheet there is no vocabulary
+    tags = (course_tags(args.tags_from)
+            if args.tags_from and args.tags_from.is_dir() else [])
 
     out_exists = args.out.exists()
     solved = out_exists and has_solution_work(args.out)
@@ -187,7 +188,7 @@ def main() -> int:
         sys.stdout.write(content)
         return 0
 
-    args.out.parent.mkdir(exist_ok=True)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(content, encoding="utf-8")
     print(f"wrote {args.out}", file=sys.stderr)
     return 0
