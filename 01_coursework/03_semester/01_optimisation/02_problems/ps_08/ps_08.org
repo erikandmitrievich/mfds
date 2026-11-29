@@ -1,0 +1,85 @@
+* Problem 1 :eigenvalue:matrix_norm:
+** Task
+#+begin_quote
+Consider the Google matrix $G = \alpha S + (1 - \alpha)R \in \mathbb{R}^{n \times n}$ from the lecture notes, where $0 < \alpha < 1$. Prove the following:
+
+(a) Show that $1$ is an eigenvalue of $G^\top$ and all other eigenvalues $\lambda$ satisfy $\lvert \lambda \rvert < 1$.
+
+(b) Consider $u = (\frac{1}{n}, \dots, \frac{1}{n})^\top$. Show that
+
+\[ (1 - \alpha) \sum_{k=0}^{\infty} \alpha^k (S^\top)^k u \]
+
+converges.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 2 :eigenvalue:power_iteration:
+** Task
+#+begin_quote
+Let $A \in \mathbb{R}^{d \times d}$ have a basis of eigenvectors $v_1, \dots, v_d \in \mathbb{R}^d$ of unit norm with eigenvalues
+
+\[ \lvert \lambda_1 \rvert > \lvert \lambda_2 \rvert \geq \lvert \lambda_3 \rvert \geq \dots \geq \lvert \lambda_d \rvert \]
+
+Choose a unit starting vector $x_0 = c_1 v_1 + \dots + c_d v_d$, for $c_1 \neq 0$, and use the power iteration
+
+\[ y_{k+1} = A x_k, \qquad x_{k+1} = \frac{y_{k+1}}{\lVert y_{k+1} \rVert_2} \]
+
+Prove that:
+
+(a) $x_k x_k^\top \to v_1 v_1^\top$,
+
+(b) $\mu_k = x_k^\top A x_k \to \lambda_1$.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 3 :pagerank:power_iteration:programming:
+** Task
+#+begin_quote
+Consider the following local network:
+
+[GRAPHIC: Table listing pages and their outgoing links: a → b, c; b → c; c → a; d → c, e; e → –]
+
+(a) Determine the adjacency matrix $A$ and the associated Google matrix $G$.
+
+(b) Implement the power method.
+
+(c) For $\alpha = 0.85$, compute the PageRank scores. Compare them and the number of iterations, using the same starting vector and stopping criterion with respect to $\alpha = 0.1$, $\alpha = 1/2$ and $\alpha = 0.99$.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+*** (c)
+
+* Problem 4 :pagerank:programming:
+** Task
+#+begin_quote
+Reuse the existing local network in Problem 3.
+
+(i) Compute the PageRank score with $\alpha = 0.85$.
+
+(ii) Use a suitable data structure and give pages $a, b, c, d, e$ short text descriptions.
+
+(iii) Write a Python function /search(keyword)/ that finds pages containing the keyword and lists them in decreasing PageRank order.
+
+(iv) Add a link, recompute PageRank, and observe how the keyword search changes.
+#+end_quote
+
+** Solution
+*** (i)
+
+*** (ii)
+
+*** (iii)
+
+*** (iv)
