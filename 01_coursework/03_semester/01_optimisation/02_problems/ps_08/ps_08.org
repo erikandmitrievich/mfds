@@ -2,7 +2,7 @@
 #+author: Erik An
 #+email: obluda2173@gmail.com
 #+date: <2026-11-29>
-#+lastmod: <2026-11-30 11:54>
+#+lastmod: <2026-11-30 12:14>
 #+latex: \newpage
 #+latex_header: \setlength{\parindent}{0pt}
 #+latex_header: \setlength{\parskip}{1em}
@@ -188,8 +188,82 @@ Reuse the existing local network in Problem 3.
 ** Solution
 *** (i)
 
+#+name: pagerank
+#+begin_src python :results none
+def pagerank(A, alpha=0.85):
+    S = A.copy()
+    for i in range(n):
+        S[i] = A[i] / A[i].sum() if A[i].any() else 1 / n
+    x, _ = power_method((alpha * S + (1 - alpha) * R).T)
+    return dict(zip("abcde", x))
+#+end_src
+
+#+begin_src python :noweb yes :results value table
+<<setup>>
+<<power-method>>
+<<pagerank>>
+
+return [["page", "score"], None] + [[p, f"{s:.4f}"] for p, s in pagerank(A).items()]
+#+end_src
+
+#+RESULTS:
+| page |  score |
+|------+--------|
+| a    | 0.3502 |
+| b    | 0.1884 |
+| c    | 0.3654 |
+| d    | 0.0396 |
+| e    | 0.0564 |
+
 *** (ii)
+
+#+name: pages
+#+begin_src python :results none
+pages = {
+    "a": "Cat photos",
+    "b": "Weather",
+    "c": "Cat food",
+    "d": "News",
+    "e": "Music",
+}
+#+end_src
 
 *** (iii)
 
+#+name: search
+#+begin_src python :results none
+def search(keyword):
+    hits = [p for p in pages if keyword.lower() in pages[p].lower()]
+    return sorted(hits, key=scores.get, reverse=True)
+#+end_src
+
 *** (iv)
+
+#+begin_src python :noweb yes :results output
+<<setup>>
+<<power-method>>
+<<pagerank>>
+<<pages>>
+<<search>>
+
+scores = old = pagerank(A)
+print(search("cat"))
+
+A[1, 0] = 1  # b -> a
+scores = pagerank(A)
+print(search("cat"))
+
+for p in pages:
+    print(p, f"{old[p]:.1%} -> {scores[p]:.1%}")
+#+end_src
+
+#+RESULTS:
+: ['c', 'a']
+: ['a', 'c']
+: a 35.0% -> 39.0%
+: b 18.8% -> 20.5%
+: c 36.5% -> 30.9%
+: d 4.0% -> 4.0%
+: e 5.6% -> 5.6%
+
+Link $b \to a$: $b$ now splits its score between $a$ and $c$, so $a$ rises ($0.350 \to 0.390$) and $c$ falls ($0.365 \to 0.309$).
