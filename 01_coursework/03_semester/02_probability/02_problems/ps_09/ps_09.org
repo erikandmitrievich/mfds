@@ -173,10 +173,10 @@ for ax, n in zip(axes.flat, (1, 2, 5, 20)):
     ax.axvline(n * mu, color="r")
     ax.set_title(f"support {{{n}, ..., {6 * n}}}")
 fig.tight_layout()
-fig.savefig("assets/ps_09_p_03_b.png")
+fig.savefig("assets/p_03_b.png")
 #+end_src
 
-[[file:assets/ps_09_p_03_b.png]]
+[[file:assets/p_03_b.png]]
 
 The support widens and the mean moves right linearly in $n$, while the spread grows only like $\sqrt{n}$. The skewed single-throw PMF becomes a single, nearly symmetric peak. These are four fixed $n$, not evidence of a limit.
 
@@ -196,13 +196,13 @@ print(round(np.abs(empirical - exact).max(), 4))
 plt.bar(t, empirical, label="empirical")
 plt.plot(t, exact, "r", label="exact")
 plt.legend()
-plt.savefig("assets/ps_09_p_03_c.png")
+plt.savefig("assets/p_03_c.png")
 #+end_src
 
 #+RESULTS:
 : 0.0016
 
-[[file:assets/ps_09_p_03_c.png]]
+[[file:assets/p_03_c.png]]
 
 Each row holds $20$ mutually independent draws from $p$, the iid assumption behind $p^{*20}$.
 

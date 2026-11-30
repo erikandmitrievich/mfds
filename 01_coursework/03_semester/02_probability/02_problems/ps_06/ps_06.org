@@ -45,14 +45,14 @@ plt.ylabel(r"Density (mm$^{-1}$)")
 plt.ylim(0, 12)
 plt.grid(True, linestyle='--', alpha=0.6)
 
-filename = "assets/ps_01_p_01.png"
+filename = "assets/p_01.png"
 plt.tight_layout()
 plt.savefig(filename)
 return filename
 #+end_src
 
 #+RESULTS:
-[[file:assets/ps_01_p_01.png]]
+[[file:assets/p_01.png]]
 
 \begin{align*}
 f_X(0) &= 10 \\
@@ -234,11 +234,11 @@ axes[1].set_title(r"Uniform: Not Memoryless")
 axes[1].set_xlabel("time threshold t")
 axes[1].legend()
 
-filename = "assets/ps_06_p_03.png"
+filename = "assets/p_03.png"
 plt.tight_layout()
 plt.savefig(filename)
 return filename
 #+end_src
 
 #+RESULTS:
-[[file:assets/ps_06_p_03.png]]
+[[file:assets/p_03.png]]
