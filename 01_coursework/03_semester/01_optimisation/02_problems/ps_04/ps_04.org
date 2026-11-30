@@ -73,13 +73,13 @@ x = np.linspace(0.9e7, 1.1e7, 1000)
 plt.plot(x, f2(x), label="$f_2$")
 plt.plot(x, g2(x), label="$g_2$")
 plt.legend()
-plt.savefig("./assets/p_01b.png")
+plt.savefig("./assets/p_01_b.png")
 #+end_src
 
 #+RESULTS:
 : 19884107.85185185 19999999.999999948
 
-[[file:assets/p_01b.png]]
+[[file:assets/p_01_b.png]]
 
 $f_2(10^7)$ is off by 0.6%. Near $10^7$ floats are spaced $2^{-29}$ apart, so $x - \sqrt{x^2 - 1} \approx 5 \cdot 10^{-8}$ comes out as $k \cdot 2^{-29}$ with $k \in \mathbb{N}$, and $f_2$ only takes the values $2^{29}/k$: the steps in the plot.
 
@@ -101,13 +101,13 @@ x = np.linspace(0.9e-7, 1.1e-7, 1000)
 plt.plot(x, f3(x), label="$f_3$")
 plt.plot(x, g3(x), label="$g_3$")
 plt.legend()
-plt.savefig("./assets/p_01c.png")
+plt.savefig("./assets/p_01_c.png")
 #+end_src
 
 #+RESULTS:
 : 4.9960036108132044e-15 5.000000000000011e-15
 
-[[file:assets/p_01c.png]]
+[[file:assets/p_01_c.png]]
 
 $f_3$ is well-conditioned near $0$, but $1 - \sqrt{1 - x^2}$ cancels: $f_3(10^{-7})$ has relative error $8 \cdot 10^{-4}$, and $f_3$ only takes multiples of $2^{-53}$, the steps in the plot.
 
@@ -125,12 +125,12 @@ x = np.linspace(1.925, 2.075, 1000)
 plt.plot(x, f4(x), label="expanded")
 plt.plot(x, g4(x), label="factored")
 plt.legend()
-plt.savefig("./assets/p_01d.png")
+plt.savefig("./assets/p_01_d.png")
 #+end_src
 
 #+RESULTS:
 
-[[file:assets/p_01d.png]]
+[[file:assets/p_01_d.png]]
 
 The expanded form cancels terms up to $2016 \cdot 2^5 \approx 6.5 \cdot 10^4$; their rounding errors, $\approx 10^{-11}$, are as large as $(x - 2)^9 \leq 7.5 \cdot 10^{-11}$.
 
@@ -151,12 +151,12 @@ x = np.linspace(-5e-8, 5e-8, 1000)
 plt.plot(x, f5(x), label="$f_5$")
 plt.plot(x, g5(x), label="$g_5$")
 plt.legend()
-plt.savefig("./assets/p_01e.png")
+plt.savefig("./assets/p_01_e.png")
 #+end_src
 
 #+RESULTS:
 
-[[file:assets/p_01e.png]]
+[[file:assets/p_01_e.png]]
 
 $f_5$ subtracts two numbers $\approx 1 - 2x$ whose rounding errors, $\approx 10^{-16}$, are comparable to $f_5(x) \approx 2x^2 \leq 5 \cdot 10^{-15}$; $g_5$ has no cancellation.
 
@@ -224,12 +224,12 @@ y = constr_A(n) @ x
 plt.plot(k, x, ".-", label="$x$")
 plt.plot(k, y, ".-", label="$y = Ax$")
 plt.legend()
-plt.savefig("./assets/p_02b.png")
+plt.savefig("./assets/p_02_b.png")
 #+end_src
 
 #+RESULTS:
 
-[[file:assets/p_02b.png]]
+[[file:assets/p_02_b.png]]
 
 $A$ is a moving average with weights $\frac{1}{9}(1, 2, 3, 2, 1)$: it smears the edges and turns the spike into the kernel, while the smooth bump barely changes.
 
@@ -261,12 +261,12 @@ for ax, p in zip(axs, [-6, -4, -2]):
     ax.set_title(rf"$\sigma = 10^{{{p}}}$")
     ax.legend()
 fig.tight_layout()
-fig.savefig("./assets/p_02c.png")
+fig.savefig("./assets/p_02_c.png")
 #+end_src
 
 #+RESULTS:
 
-[[file:assets/p_02c.png]]
+[[file:assets/p_02_c.png]]
 
 With $\varepsilon \sim \mathcal{N}(0, \sigma^2 I)$, noise of 1% ($\sigma = 10^{-2}$) destroys the reconstruction. The error has period $3$: for $x_k = \cos(k\theta)$ and $3 \leq k \leq n - 2$, $(Ax)_k = \frac{1}{9}(1 + 2\cos\theta)^2 \cos(k\theta)$ vanishes at $\theta = \frac{2\pi}{3}$, so $A^{-1}$ amplifies the period-3 part of the noise most.
 
@@ -285,11 +285,11 @@ norms = [np.linalg.norm(np.linalg.inv(constr_A(n)), 1) for n in ns]
 plt.plot(ns, norms, ".", label=r"$\Vert A^{-1} \Vert_1$")
 plt.plot(ns, ns**2 / 2, label="$n^2/2$")
 plt.legend()
-plt.savefig("./assets/p_02d.png")
+plt.savefig("./assets/p_02_d.png")
 #+end_src
 
 #+RESULTS:
 
-[[file:assets/p_02d.png]]
+[[file:assets/p_02_d.png]]
 
 Since $\lVert A \rVert_1 = 1$ for $n \geq 5$, this is $\kappa_1(A)$, the worst-case noise amplification in c), and it grows like $\frac{n^2}{2}$.
