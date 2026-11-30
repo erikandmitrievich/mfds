@@ -2,7 +2,7 @@
 #+author: Erik An
 #+email: obluda2173@gmail.com
 #+date: <2026-11-29>
-#+lastmod: <2026-11-30 10:06>
+#+lastmod: <2026-11-30 11:32>
 #+latex: \newpage
 #+latex_header: \setlength{\parindent}{0pt}
 #+latex_header: \setlength{\parskip}{1em}
@@ -87,9 +87,86 @@ Consider the following local network:
 ** Solution
 *** (a)
 
+$A_{ij} = 1$ iff $j \to i$. Dangling column $e$ is replaced by $\frac{1}{n}\mathbf{1}$.
+
+\[ G = \alpha S + \frac{1 - \alpha}{n} E, \quad E = \mathbf{1}\mathbf{1}^\top \]
+
+#+name: setup
+#+begin_src python :results output
+import numpy as np
+
+A = np.array([
+    [0, 0, 1, 0, 0],
+    [1, 0, 0, 0, 0],
+    [1, 1, 0, 1, 0],
+    [0, 0, 0, 0, 0],
+    [0, 0, 0, 1, 0]
+], dtype=float)
+n = len(A)
+
+S = A.copy()
+for j in range(n):
+    S[:, j] = A[:, j] / A[:, j].sum() if A[:, j].any() else 1 / n
+
+def google(alpha):
+    return alpha * S + (1 - alpha) / n * np.ones((n, n))
+
+#+end_src
+
+#+begin_src python :noweb yes :results output
+<<setup>>
+
+print(google(0.85))
+#+end_src
+
+#+RESULTS:
+: [[0.03  0.03  0.88  0.03  0.2  ]
+:  [0.455 0.03  0.03  0.03  0.2  ]
+:  [0.455 0.88  0.03  0.455 0.2  ]
+:  [0.03  0.03  0.03  0.03  0.2  ]
+:  [0.03  0.03  0.03  0.455 0.2  ]]
+
 *** (b)
 
+#+name: power-method
+#+begin_src python :results none
+def power_method(G, tol=1e-8):
+    v = np.ones(len(G)) / len(G)
+    k = 0
+    while True:
+        w = G @ v
+        k += 1
+        if np.linalg.norm(w - v, 1) < tol:
+            return w, k
+        v = w
+#+end_src
+
 *** (c)
+
+#+begin_src python :noweb yes :results value table
+<<setup>>
+<<power-method>>
+
+rows = [["α", "a", "b", "c", "d", "e", "iterations"], None]
+for alpha in [0.1, 0.5, 0.85, 0.99]:
+    v, k = power_method(google(alpha))
+    rows.append([alpha] + [f"{s:.4f}" for s in v] + [k])
+return rows
+#+end_src
+
+#+RESULTS:
+|    α |      a |      b |      c |      d |      e | iterations |
+|------+--------+--------+--------+--------+--------+------------|
+|  0.1 | 0.2061 | 0.1942 | 0.2228 | 0.1839 | 0.1931 |          7 |
+|  0.5 | 0.2637 | 0.1802 | 0.2989 | 0.1143 | 0.1429 |         17 |
+| 0.85 | 0.3502 | 0.1884 | 0.3654 | 0.0396 | 0.0564 |         36 |
+| 0.99 | 0.3964 | 0.1990 | 0.3975 | 0.0028 | 0.0042 |         52 |
+
+- Ranking $c > a > b > e > d$ for every $\alpha$.
+
+- $\alpha \to 0$: scores tend to uniform $1/5$. $\alpha \to 1$: scores tend to $(0.4, 0.2, 0.4, 0, 0)$, all mass on the closed set $\{a, b, c\}$; $d$ has no in-links and $e$ is linked only from $d$.
+
+- Iterations: error shrinks by $|\lambda_2(G)| = \alpha |\lambda_2(S)|$ per step. Here $|\lambda_2(S)| = 1/\sqrt{2}$, so $k \approx \log 10^{-8} / \log(\alpha/\sqrt{2})$: 7, 17, 36, 52.
 
 * Problem 4 :pagerank:programming:
 ** Task
