@@ -2,7 +2,7 @@
 #+author: Erik An
 #+email: obluda2173@gmail.com
 #+date: <2026-11-29>
-#+lastmod: <2026-11-29 14:36>
+#+lastmod: <2026-11-30 10:06>
 #+latex: \newpage
 #+latex_header: \setlength{\parindent}{0pt}
 #+latex_header: \setlength{\parskip}{1em}
@@ -63,7 +63,19 @@ Prove that:
 #+begin_quote
 Consider the following local network:
 
-[GRAPHIC: Table listing pages and their outgoing links: a → b, c; b → c; c → a; d → c, e; e → –]
+|------+----------------|
+| Page | Outgoing links |
+|------+----------------|
+| a    | b, c           |
+|------+----------------|
+| b    | c              |
+|------+----------------|
+| c    | a              |
+|------+----------------|
+| d    | c, e           |
+|------+----------------|
+| e    | -              |
+|------+----------------|
 
 (a) Determine the adjacency matrix $A$ and the associated Google matrix $G$.
 
