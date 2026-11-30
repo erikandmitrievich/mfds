@@ -2,7 +2,7 @@
 #+author: Erik An
 #+email: obluda2173@gmail.com
 #+date: <2026-11-21>
-#+lastmod: <2026-11-23 19:04>
+#+lastmod: <2026-11-30 18:26>
 #+latex: \newpage
 #+latex_header: \setlength{\parindent}{0pt}
 #+latex_header: \setlength{\parskip}{1em}
@@ -33,7 +33,7 @@
 
 Let $W \coloneqq D_1 + D_2$, so $\mathbb{P}(W = w) = \sum_{d} \mathbb{P}(D_1 = d, D_2 = w - d)$.
 
-*Model A.* By independence, $\mathbb{P}_A(D_1 = d_1, D_2 = d_2) = \frac{1}{36}$ for $(d_1, d_2) \in \{1, \dots, 6\}^2$, and $0$ otherwise. Then $\mathbb{P}_A(W = w)$ is $\frac{1}{36}$ times the number of cells on the anti-diagonal $d_1 + d_2 = w$, which is $w - 1$ for $w \leq 7$ and $13 - w$ for $w \geq 7$:
+*Model A.* By independence, $\mathbb{P}_A(D_1 = d_1, D_2 = d_2) = \frac{1}{36}$ for $(d_1, d_2) \in \{1, \dots, 6\}^2$, and $0$ otherwise. Then $\mathbb{P}_A(W = w)$ is $\frac{1}{36}$ times the number of cells on the anti-diagonal $d_1 + d_2 = w$:
 
 \[ \mathbb{P}_A(W = w) = \begin{cases} \dfrac{6 - \lvert 7 - w \rvert}{36}, & w = 2, \dots, 12, \\ 0, & \text{otherwise} \end{cases} \]
 
@@ -52,8 +52,9 @@ For $i = 1, 2$ and in both models, $\mathbb{P}(D_i = k) = \frac{1}{6}$ for $k = 
 In both models,
 
 \begin{align*}
-\operatorname{Cov}(D_1, D_2) &= \mathbb{E}[D_1 D_2] - \mathbb{E}[D_1]\,\mathbb{E}[D_2], \qquad \mathbb{E}[D_1 D_2] = \sum_{d_1} \sum_{d_2} d_1 d_2 \, \mathbb{P}(D_1 = d_1, D_2 = d_2) \\
-\operatorname{Var}(D_1 + D_2) &= \operatorname{Var}(D_1) + \operatorname{Var}(D_2) + 2 \operatorname{Cov}(D_1, D_2)
+&\operatorname{Cov}(D_1, D_2) = \mathbb{E}[D_1 D_2] - \mathbb{E}[D_1]\,\mathbb{E}[D_2] \\
+&\mathbb{E}[D_1 D_2] = \sum_{d_1} \sum_{d_2} d_1 d_2 \, \mathbb{P}(D_1 = d_1, D_2 = d_2) \\
+&\operatorname{Var}(D_1 + D_2) = \operatorname{Var}(D_1) + \operatorname{Var}(D_2) + 2 \operatorname{Cov}(D_1, D_2)
 \end{align*}
 
 *Model A.* By independence, $\mathbb{E}_A[D_1 D_2] = \mathbb{E}[D_1]\,\mathbb{E}[D_2]$, so $\operatorname{Cov}_A(D_1, D_2) = 0$ and $\operatorname{Var}_A(D_1 + D_2) = \frac{35}{12} + \frac{35}{12} = \frac{35}{6}$.
