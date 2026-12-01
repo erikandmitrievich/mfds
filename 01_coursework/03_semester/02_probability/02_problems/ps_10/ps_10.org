@@ -2,7 +2,7 @@
 #+author: Erik An
 #+email: obluda2173@gmail.com
 #+date: <2026-11-21>
-#+lastmod: <2026-11-23 18:47>
+#+lastmod: <2026-12-01 09:07>
 #+latex: \newpage
 #+latex_header: \setlength{\parindent}{0pt}
 #+latex_header: \setlength{\parskip}{1em}
@@ -90,11 +90,22 @@ Hoeffding's $n_H = 738$ is the smaller guarantee.
 
 *** (c)
 
-With $N_C(\varepsilon, \delta)$, $N_H(\varepsilon, \delta)$ the expressions inside the ceilings:
+With $N_C(\varepsilon, \delta)$, $N_H(\varepsilon, \delta)$ the expressions inside the ceilings,
+
+\[ N_C(\varepsilon, \delta) = \frac{p(1 - p)}{\delta \varepsilon^2}, \qquad N_H(\varepsilon, \delta) = \frac{\log(2/\delta)}{2\varepsilon^2} \]
+
+halving the tolerance gives
 
 \begin{align*}
-N_C(\varepsilon/2, \delta) &= 4 N_C(\varepsilon, \delta), & N_C(\varepsilon, \delta/10) &= 10 N_C(\varepsilon, \delta) \\
-N_H(\varepsilon/2, \delta) &= 4 N_H(\varepsilon, \delta), & N_H(\varepsilon, \delta/10) &= N_H(\varepsilon, \delta) + \frac{\log 10}{2\varepsilon^2}
+N_C(\varepsilon/2, \delta) &= \frac{p(1 - p)}{\delta (\varepsilon/2)^2} = \frac{4\, p(1 - p)}{\delta \varepsilon^2} = 4 N_C(\varepsilon, \delta) \\
+N_H(\varepsilon/2, \delta) &= \frac{\log(2/\delta)}{2 (\varepsilon/2)^2} = \frac{4 \log(2/\delta)}{2 \varepsilon^2} = 4 N_H(\varepsilon, \delta)
+\end{align*}
+
+and replacing $\delta$ by $\delta/10$ gives
+
+\begin{align*}
+N_C(\varepsilon, \delta/10) &= \frac{p(1 - p)}{(\delta/10)\, \varepsilon^2} = \frac{10\, p(1 - p)}{\delta \varepsilon^2} = 10 N_C(\varepsilon, \delta) \\
+N_H(\varepsilon, \delta/10) &= \frac{\log(20/\delta)}{2\varepsilon^2} = \frac{\log(2/\delta) + \log 10}{2\varepsilon^2} = N_H(\varepsilon, \delta) + \frac{\log 10}{2\varepsilon^2}
 \end{align*}
 
 Both come from upper bounds valid for every model satisfying the assumptions. The exact binomial tail lies below these bounds, so it can reach $\delta$ at a smaller $n$.
