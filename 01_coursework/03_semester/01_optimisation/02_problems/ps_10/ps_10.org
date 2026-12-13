@@ -1,0 +1,89 @@
+#+title: Ps 10
+#+author: Erik An
+#+email: obluda2173@gmail.com
+#+date: <2026-12-13>
+#+lastmod: <2026-12-13 10:12>
+#+latex: \newpage
+#+latex_header: \setlength{\parindent}{0pt}
+#+latex_header: \setlength{\parskip}{1em}
+#+latex_header: \usepackage{amsmath}
+#+latex_header: \usepackage{amssymb}
+#+latex_header: \usepackage{mathtools}
+#+latex_header: \usepackage{amsthm}
+#+latex_header: \usepackage[margin=1in]{geometry}
+#+options: num:t tags:nil
+#+property: header-args :eval never-export
+#+startup: overview inlineimages
+#+columns: %50ITEM(Item) %8LECTURE_REF(Lecture) %34CUSTOM_ID(ID)
+
+* Problem 1 :polynomial:divided_differences:newton_interpolation:
+** Task
+#+begin_quote
+For the nodes and values
+
+\[ \begin{array}{c|cccc} x_j & -1 & 0 & 1 & 2 \\ \hline y_j & 0 & 1 & 4 & 15 \end{array} \]
+
+work by hand throughout.
+
+(a) Compute the divided-difference table and write the Newton interpolating polynomial. Simplify it to monomial form.
+
+(b) Evaluate the polynomial at $x = \frac{1}{2}$. If $(3, 41)$ is added to the data, find the new Newton coefficient without recomputing the table.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 2 :divided_differences:newton_interpolation:horner:programming:
+** Task
+#+begin_quote
+Let $x_0, \dots, x_n$ be distinct and let $f[x_0, \dots, x_k]$ denote a divided difference.
+
+\[ p_n(x) = \sum_{k=0}^{n} f[x_0, \dots, x_k] \prod_{j=0}^{k-1} (x - x_j) \]
+
+(a) Show that appending $(x_{n+1}, y_{n+1})$ changes $p_n$ by $f[x_0, \dots, x_{n+1}] \prod_{j=0}^{n} (x - x_j)$.
+
+(b) In Python, implement the divided-difference coefficients and nested evaluation of $p_n$ (without an interpolation library). Check your code on $f(x) = x^3 - 2x + 1$ at the nodes $-1, 0, 1, 2$ and plot the result on $[-1, 2]$.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 3 :runge_phenomenon:chebyshev_nodes:newton_interpolation:
+** Task
+#+begin_quote
+Consider the Runge function
+
+\[ f(x) = \frac{1}{1 + 25x^2}, \quad -1 \leq x \leq 1 \]
+
+(a) Using your code from Problem 2, interpolate $f$ for $n = 8, 16, 32$ with $n + 1$ equally spaced nodes $x_j = -1 + 2j/n$ and Chebyshev–Lobatto nodes $x_j = \cos(j\pi/n)$. Plot $f$ and both interpolants on $[-1, 1]$ for each $n$.
+
+(b) For each $n$, estimate $\max_{x \in [-1,1]} \lvert f(x) - p_n(x) \rvert$ on a grid of at least 2001 points. Compare the node choices and describe what happens near the endpoints.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 4 :newton_interpolation:piecewise_linear:error_analysis:
+** Task
+#+begin_quote
+Temperature measurements (in $^\circ\mathrm{C}$) are available at
+
+\[ \begin{array}{c|ccccc} \text{hour } x & 0 & 2 & 4 & 6 & 8 \\ \hline \text{temperature } y & 10.1 & 12.0 & 12.9 & 12.1 & 10.2 \end{array} \]
+
+Held-out readings are $(3, 12.6)$ and $(7, 11.4)$.
+
+(a) Fit a Newton polynomial to the five training readings. Predict the two held-out values and plot the curve, training data, and held-out readings.
+
+(b) Compute the absolute prediction errors. Compare them with piecewise linear interpolation between adjacent training readings; which model predicts these two readings better?
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
