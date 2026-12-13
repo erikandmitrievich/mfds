@@ -1,0 +1,91 @@
+#+title: Ps 09
+#+author: Erik An
+#+email: obluda2173@gmail.com
+#+date: <2026-12-13>
+#+lastmod: <2026-12-13 10:11>
+#+latex: \newpage
+#+latex_header: \setlength{\parindent}{0pt}
+#+latex_header: \setlength{\parskip}{1em}
+#+latex_header: \usepackage{amsmath}
+#+latex_header: \usepackage{amssymb}
+#+latex_header: \usepackage{mathtools}
+#+latex_header: \usepackage{amsthm}
+#+latex_header: \usepackage[margin=1in]{geometry}
+#+options: num:t tags:nil
+#+property: header-args :eval never-export
+#+startup: overview inlineimages
+#+columns: %50ITEM(Item) %8LECTURE_REF(Lecture) %34CUSTOM_ID(ID)
+
+* Problem 1 :polynomial:chebyshev_nodes:programming:
+** Task
+#+begin_quote
+You are given the data
+
+\[ (-1, 2), \quad (0, 1), \quad (2, 5) \]
+
+(a) Find by hand the Lagrange interpolating polynomial through the data. Write down the three Lagrange basis polynomials, form the interpolant, and simplify it to the monomial form. Verify that it takes the prescribed values at all three nodes.
+
+(b) Visualize in Python. Add the data point $(1, 1)$ and compute and plot the interpolant in Python.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 2 :polynomial:chebyshev_nodes:
+** Task
+#+begin_quote
+Let $x_0, \dots, x_n \in \mathbb{R}$ be pairwise distinct and define the Lagrange polynomials
+
+\[ L_j(x) = \prod_{\substack{0 \leq k \leq n \\ k \neq j}} \frac{x - x_k}{x_j - x_k}, \quad j = 0, \dots, n \]
+
+(a) Show that $L_0, \dots, L_n$ form a basis for $\mathbb{R}[x]^{\leq n}$.
+
+(b) For the nodes $x_0 = -1$, $x_1 = 0$, and $x_2 = 1$, determine the Lebesgue constant on $[-1, 1]$,
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 3 :polynomial:linear_system:
+** Task
+#+begin_quote
+Given pairwise distinct nodes $x_0, \dots, x_n$ and values $y_0, \dots, y_n \in \mathbb{R}$, suppose the interpolating polynomial is written in the monomial basis as
+
+\[ p(x) = a_0 + a_1 x + \dots + a_n x^n \]
+
+(a) Write the linear system for the coefficients $a_0, \dots, a_n$ in matrix form.
+
+(b) Prove that this system has a unique solution.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 4 :chebyshev_nodes:polynomial:programming:
+** Task
+#+begin_quote
+Investigate the Lebesgue constant numerically for interpolation nodes in $[-1, 1]$. For $n = 4, 8, 16, 32$, use each of the following $n + 1$ node sets: for $j = 0, \dots, n$,
+
+(i) equally spaced nodes $x_j = -1 + 2j/n$;
+
+(ii) Chebyshev nodes $x_j = \cos\left((2j + 1)\pi/(2n + 2)\right)$;
+
+(iii) Chebyshev-Lobatto nodes $x_j = \cos(j\pi/n)$;
+
+(iv) one further choice of nodes, for example the roots of the Legendre polynomial of degree $n + 1$.
+#+end_quote
+
+** Solution
+*** (i)
+
+*** (ii)
+
+*** (iii)
+
+*** (iv)
