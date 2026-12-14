@@ -2,7 +2,7 @@
 #+author: Erik An
 #+email: obluda2173@gmail.com
 #+date: <2026-12-14>
-#+lastmod: <2026-12-14 13:34>
+#+lastmod: <2026-12-14 21:43>
 #+latex: \newpage
 #+latex_header: \setlength{\parindent}{0pt}
 #+latex_header: \setlength{\parskip}{1em}
@@ -46,7 +46,66 @@
 ** Solution
 *** (a)
 
+\begin{align*}
+E[S_{200}] &= 200(0.4) = 80 \\
+\operatorname{Var}(S_{200}) &= 200(0.4)(0.6) = 48 \quad (\sigma \approx 6.928203)
+\end{align*}
+
+\[ P(70 \leq S_{200} \leq 90) = \sum_{k = 70}^{90} \binom{200}{k} (0.4)^{k}(0.6)^{200 - k} \]
+
+With $Y \sim \mathcal{N}(80, 48)$, continuity-corrected event is $69.5 \leq Y \leq 90.5$.
+
+Standardizing via $Z = \dfrac{Y - 80}{\sqrt{48}}$:
+
+\begin{align*}
+z_1 &= \dfrac{69.5 - 80}{\sqrt{48}} \approx -1.51554 \\
+z_2 &= \dfrac{90.5 - 80}{\sqrt{48}} \approx 1.51554 \\
+\end{align*}
+
+\begin{align*}
+P(70 \leq S_{200} \leq 90) &\approx P(-1.515544 \leq Z \leq 1.515544) \\
+&= \Phi(1.515544) - \Phi(-1.515544)
+\end{align*}
+
 *** (b)
+
+\[ P(S_{200} \geq 95) = \sum_{k=95}^{200} \binom{200}{k}(0.4)^k(0.6)^{200-k} \]
+
+The continuity-corrected event is $Y \geq 94.5$. Standardizing:
+
+\[ z = \frac{94.5 - 80}{\sqrt{48}} \approx 2.092895 \]
+
+\[ P(S_{200} \geq 95) \approx P(Z \geq 2.092895) = 1 - \Phi(2.092895) \]
+
+#+begin_src python :results output
+from scipy.stats import binom, norm
+
+phi = norm.cdf
+n, p = 200, 0.4
+mu, sd = n * p, (n * p * (1 - p)) ** 0.5
+
+# (a) 70 <= S_200 <= 90
+ex_a = binom.cdf(90, n, p) - binom.cdf(69, n, p)
+ap_a = phi((90.5 - mu) / sd) - phi((69.5 - mu) / sd)
+
+# (b) S_200 >= 95
+ex_b = 1 - binom.cdf(94, n, p)
+ap_b = 1 - phi((94.5 - mu) / sd)
+
+print(f"(a) exact: {ex_a:.6f}, approx: {ap_a:.6f}, err: {abs(ex_a - ap_a):.6f}")
+print(f"(b) exact: {ex_b:.6f}, approx: {ap_b:.6f}, err: {abs(ex_b - ap_b):.6f}")
+#+end_src
+
+#+RESULTS:
+: (a) exact: 0.870607, approx: 0.870365, err: 0.000242
+: (b) exact: 0.018769, approx: 0.018179, err: 0.000589
+
+|-----------------+-------------------+----------------------+----------------|
+| Event           | Exact Probability | Normal Approximation | Absolute Error |
+|-----------------+-------------------+----------------------+----------------|
+| 70 ≤ S_200 ≤ 90 |          0.870607 |             0.870365 |       0.000242 |
+| S_200 ≥ 95      |          0.018769 |             0.018179 |       0.000589 |
+|-----------------+-------------------+----------------------+----------------|
 
 * Problem 3 :convergence_in_probability:central_limit_theorem:empirical_cdf:
 ** Task
