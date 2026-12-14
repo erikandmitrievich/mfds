@@ -1,0 +1,89 @@
+#+title: Ps 15
+#+author: Erik An
+#+email: obluda2173@gmail.com
+#+date: <2026-12-14>
+#+lastmod: <2026-12-14 13:34>
+#+latex: \newpage
+#+latex_header: \setlength{\parindent}{0pt}
+#+latex_header: \setlength{\parskip}{1em}
+#+latex_header: \usepackage{amsmath}
+#+latex_header: \usepackage{amssymb}
+#+latex_header: \usepackage{mathtools}
+#+latex_header: \usepackage{amsthm}
+#+latex_header: \usepackage[margin=1in]{geometry}
+#+options: num:t tags:nil
+#+property: header-args :eval never-export
+#+startup: overview inlineimages
+#+columns: %50ITEM(Item) %8LECTURE_REF(Lecture) %34CUSTOM_ID(ID)
+
+* Problem 1 :central_limit_theorem:bernoulli:convergence_in_probability:
+** Task
+#+begin_quote
+*Conceptual: three scales of the same average.* Let $p \in (0, 1)$, let $X_1, X_2, \dots$ be IID Bernoulli($p$), and put
+
+\[ \overline{X}_n \coloneqq \frac{1}{n} \sum_{i=1}^{n} X_i, \quad E_n \coloneqq \overline{X}_n - p, \quad Z_n \coloneqq \frac{\sqrt{n} E_n}{\sqrt{p(1-p)}} \]
+
+(a) Compute the means and variances of $\overline{X}_n$, $E_n$, and $Z_n$. State the bounded strong-law conclusion for the first two sequences and the CLT conclusion for the third.
+
+(b) Use the CLT to find $\lim_{n \to \infty} P(Z_n > 1)$. Deduce that $Z_n$ does not converge in probability to zero. Explain how this conclusion fits with $E_n \to 0$ almost surely.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 2 :central_limit_theorem:binomial:simulation:
+** Task
+#+begin_quote
+*Mathematical: binomial probabilities.* Let $X_1, \dots, X_{200}$ be independent Bernoulli($0.4$) variables, and put $S_{200} \coloneqq \sum_{i=1}^{200} X_i$.
+
+(a) Compute $E[S_{200}]$ and $\operatorname{Var}(S_{200})$. Write $P(70 \leq S_{200} \leq 90)$ as an exact binomial sum and derive the continuity-corrected normal approximation, displaying the event and both standardized endpoints.
+
+(b) Do the same for $P(S_{200} \geq 95)$. Evaluate the two exact probabilities and their normal approximations with a calculator or SciPy, and report the absolute approximation errors. Present the event calculations at the board.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 3 :convergence_in_probability:central_limit_theorem:empirical_cdf:
+** Task
+#+begin_quote
+*Additional mathematical: convergence in probability and in distribution.* Let $Y, Y_1, Y_2, \dots$ be random variables on one probability space, and assume $Y_n \overset{P}{\to} Y$.
+
+(a) For every $x \in \mathbb{R}$ and $\eta > 0$, prove
+
+\[ F_Y(x - \eta) - P(\lvert Y_n - Y \rvert \geq \eta) \leq F_{Y_n}(x) \leq F_Y(x + \eta) + P(\lvert Y_n - Y \rvert \geq \eta) \]
+
+Start with the event inclusions on $\{\lvert Y_n - Y \rvert < \eta\}$.
+
+(b) At a continuity point $x$ of $F_Y$, first let $n \to \infty$ in these bounds and then let $\eta \downarrow 0$. Conclude $Y_n \overset{d}{\to} Y$. Combine this implication with the result from Lecture 14 to obtain the chain from almost sure convergence to convergence in distribution.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 4 :central_limit_theorem:simulation:empirical_cdf:
+** Task
+#+begin_quote
+*Python: shapes and normal-approximation errors.*
+
+Use =lecture_15_examples.ipynb=, with $B = 20000$ independent batches at each sample size $n \in \{1, 5, 30, 100\}$. Consider IID summands with laws Bernoulli($0.3$), Unif($0, 1$), and Exp($2$).
+
+(a) Compute each model's $\mu$ and $\sigma^2$. Simulate and standardize the sums using these model values. For $n = 5$ and $n = 100$, compare histograms with $\varphi$ and empirical CDFs with $\Phi$.
+
+(b) At the fixed standardized threshold $z = 1$, compare the empirical probability $\widehat{q}_{MC}$ with $\Phi(1)$ for every model and sample size. Report $\sqrt{\widehat{q}_{MC}(1 - \widehat{q}_{MC})/B}$ as an estimated Monte Carlo standard error. For the Bernoulli model, also calculate the exact probability.
+
+(c) Repeat with a different seed or a larger $B$, keeping the model and $n$ fixed. Separate normal-approximation error from Monte Carlo error. Use Notebook Section 1 to explain why an average and its standardized error need different horizontal scales.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+*** (c)

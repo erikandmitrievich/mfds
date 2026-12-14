@@ -1,0 +1,111 @@
+#+title: Ps 16
+#+author: Erik An
+#+email: obluda2173@gmail.com
+#+date: <2026-12-14>
+#+lastmod: <2026-12-14 13:34>
+#+latex: \newpage
+#+latex_header: \setlength{\parindent}{0pt}
+#+latex_header: \setlength{\parskip}{1em}
+#+latex_header: \usepackage{amsmath}
+#+latex_header: \usepackage{amssymb}
+#+latex_header: \usepackage{mathtools}
+#+latex_header: \usepackage{amsthm}
+#+latex_header: \usepackage[margin=1in]{geometry}
+#+options: num:t tags:nil
+#+property: header-args :eval never-export
+#+startup: overview inlineimages
+#+columns: %50ITEM(Item) %8LECTURE_REF(Lecture) %34CUSTOM_ID(ID)
+
+* Problem 1 :conditional_expectation:independence:total_probability:
+** Task
+#+begin_quote
+Conceptual: a constant conditional mean. Let $Y \sim \text{Bernoulli}(1/2)$.
+
+(a) Construct a joint law of $X, Y$, with $X \in \{-2, -1, 1, 2\}$, such that
+
+\[ P(X \in \{-1, 1\} \mid Y = 0) = 1, \quad P(X \in \{-2, 2\} \mid Y = 1) = 1 \]
+
+and $E[X \mid Y] = 0$ almost surely. Give the complete joint table, both marginal PMFs, and both conditional PMFs of $X$.
+
+(b) Prove that $X, Y$ are dependent by computing a joint probability and the product of its marginal probabilities. Compute $E[X^2 \mid Y]$, and use (8) to calculate $E[Xh(Y)]$ for an arbitrary function $h\colon \{0, 1\} \to \mathbb{R}$.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 2 :conditional_expectation:uniform_law:total_probability:
+** Task
+#+begin_quote
+Mathematical: two successive uniform choices. First roll a fair six-sided die and call the result $Y$. Conditional on $Y = y$, choose $X$ uniformly from $\{1, \dots, y\}$.
+
+(a) Determine the joint PMF of $X, Y$, the marginal PMF of $X$, and $E[X \mid Y = y]$ for every $y \in \{1, \dots, 6\}$.
+
+(b) Compute $E[X]$, $E[YX]$, and $P(X = Y)$ by conditioning on $Y$. In each calculation, first identify the quantity for a fixed die result and then average over the die.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 3 :conditional_expectation:total_probability:transformation:
+** Task
+#+begin_quote
+Additional mathematical: nested conditioning. Let $X, Y$ be finite-valued random variables, let $h\colon S_Y \to \mathbb{R}$, and define $Z \coloneqq h(Y)$.
+
+(a) For every $x \in S_X$ and $z \in S_Z$, prove
+
+\[ p_{X,Z}(x, z) = \sum_{\substack{y \in S_Y \\ h(y) = z}} p_{X,Y}(x, y), \quad p_Z(z) = \sum_{\substack{y \in S_Y \\ h(y) = z}} p_Y(y) \]
+
+Also determine $p_{Y \mid Z}(y \mid z)$ for every $y \in S_Y$.
+
+(b) Use the conditional-PMF formulas to prove the nested tower identity
+
+\[ E\big[ E[X \mid Y] \mid Z \big] = E[X \mid Z] \quad \text{a.s.} \]
+
+Include the case in which $h$ is constant and identify the resulting identity.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 4 :conditional_expectation:simulation:total_probability:
+** Task
+#+begin_quote
+Python: averaging a two-stage model.
+
+Use =lecture_16_examples.ipynb= and the law in (1).
+
+(a) Simulate $n = 5000$ independent pairs $(X_i, Y_i)$ by choosing $Y_i$ first and $X_i$ second. Plot the observed processing times by server, with the exact and observed within-server means.
+
+(b) Compare the running averages of $X_i$ and $m_X(Y_i)$, with $m_X$ from (4). Identify their common limit using the tower property and the bounded strong law. For $y \in \{0, 1\}$, define
+
+\[ N_y(n) \coloneqq \sum_{i=1}^{n} \mathbf{1}_{\{Y_i = y\}}, \quad \widehat{p}_n(y) \coloneqq N_y(n)/n \]
+
+and, when $N_y(n) > 0$, define
+
+\[ \widehat{m}_{X,n}(y) \coloneqq \frac{1}{N_y(n)} \sum_{\{i : Y_i = y\}} X_i \]
+
+Verify numerically and prove by regrouping the finite sum that
+
+\[ \frac{1}{n} \sum_{i=1}^{n} X_i = \sum_{\{y : N_y(n) > 0\}} \widehat{p}_n(y) \widehat{m}_{X,n}(y) \]
+
+(c) Change the server probabilities to $P(Y = 0) = 1/4$ and $P(Y = 1) = 3/4$, keeping both conditional distributions of $X$ fixed. Calculate the new joint PMF and overall mean, then repeat the simulation. Explain the changes in the figures using the new weights.
+#+end_quote
+
+** Solution
+*** (a)
+#+begin_src julia :results value :exports both :tangle julia/p_4a.jl
+#+end_src
+
+*** (b)
+#+begin_src julia :results value :exports both :tangle julia/p_4b.jl
+#+end_src
+
+*** (c)
+#+begin_src julia :results value :exports both :tangle julia/p_4c.jl
+#+end_src

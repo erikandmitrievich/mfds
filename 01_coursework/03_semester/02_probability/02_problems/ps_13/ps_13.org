@@ -1,0 +1,85 @@
+#+title: Ps 13
+#+author: Erik An
+#+email: obluda2173@gmail.com
+#+date: <2026-12-14>
+#+lastmod: <2026-12-14 13:32>
+#+latex: \newpage
+#+latex_header: \setlength{\parindent}{0pt}
+#+latex_header: \setlength{\parskip}{1em}
+#+latex_header: \usepackage{amsmath}
+#+latex_header: \usepackage{amssymb}
+#+latex_header: \usepackage{mathtools}
+#+latex_header: \usepackage{amsthm}
+#+latex_header: \usepackage[margin=1in]{geometry}
+#+options: num:t tags:nil
+#+property: header-args :eval never-export
+#+startup: overview inlineimages
+#+columns: %50ITEM(Item) %8LECTURE_REF(Lecture) %34CUSTOM_ID(ID)
+
+* Problem 1 :independence:variance:tail_bound:
+** Task
+#+begin_quote
+Conceptual: dependence and cancellation. Let $Z_1, Z_2, \dots$ be IID Bernoulli($1/2$) variables. For every $k \in \mathbb{N}$, set $X_{2k-1} = Z_k$ and $X_{2k} = 1 - Z_k$. Define $\overline{X}_n = n^{-1} \sum_{i=1}^{n} X_i$.
+
+(a) Compute $\overline{X}_n$, $\operatorname{Var}(\overline{X}_n)$, and $P(|\overline{X}_n - 1/2| \geq \varepsilon)$ for even and odd $n$, for every $\varepsilon > 0$. Deduce convergence in probability to $1/2$.
+
+(b) Compare with $W_i = Z_1$ for every $i$, and compute the corresponding deviation probabilities. Calculate the covariance within one pair in each construction and explain the different behavior of the averages.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 2 :tail_bound:variance:geometric:
+** Task
+#+begin_quote
+Mathematical: exponential averages. Let $T_1, T_2, \dots$ be IID Exp($2$) variables, and define $\overline{T}_n = n^{-1} \sum_{i=1}^{n} T_i$.
+
+(a) Compute the mean and variance of $\overline{T}_n$, prove its convergence in probability, and find a sufficient integer $n$ for $P(|\overline{T}_n - 1/2| \geq 0.1) \leq 0.05$.
+
+(b) Apply Chebyshev's inequality with the tolerances $\varepsilon_n = n^{-1/4}$ and $\varepsilon_n = n^{-1/2}$. Compute both bounds and identify which tends to zero. Explain why these are separate calculations from the fixed-tolerance limit in the definition.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 3 :covariance:variance:tail_bound:
+** Task
+#+begin_quote
+Additional mathematical: uncorrelated variables. Let $X_1, X_2, \dots$ have finite second moments and a common mean $\mu$. Assume $\operatorname{Cov}(X_i, X_j) = 0$ for all distinct $i, j$, and set $\overline{X}_n = n^{-1} \sum_{i=1}^{n} X_i$.
+
+(a) Derive
+
+\[ P(|\overline{X}_n - \mu| \geq \varepsilon) \leq \frac{1}{n^2 \varepsilon^2} \sum_{i=1}^{n} \operatorname{Var}(X_i) \quad \text{for every } n \in \mathbb{N},\ \varepsilon > 0 \]
+
+Deduce a sufficient condition on the variance sum for convergence in probability to $\mu$.
+
+(b) Let $Z_1, Z_2, \dots$ be independent, each taking the values $-1$ and $1$ with equal probability, and set $X_i = \mu + Z_i / i$. Compute the moments and prove the bound $2/(n^2 \varepsilon^2)$ for the deviation probability. Establish the needed bound on $\sum_{i=1}^{n} 1/i^2$ by a telescoping comparison.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 4 :simulation:bernoulli:relative_frequency:
+** Task
+#+begin_quote
+Python: distributions of averages. Use =lecture_13_examples.ipynb=, with $p = 0.3$, $B = 10000$ independent simulated batches, and $\varepsilon = 0.05$.
+
+(a) For $n = 20, 100, 500$, compare the empirical distributions of averages of IID Bernoulli readings and of one reading copied $n$ times. Mark $p$ and the tolerance interval in each plot.
+
+(b) For $n = 20, 40, 80, 160, 320, 640, 1280$, compare the empirical IID deviation probabilities with (5) and the Chebyshev bound. Explain the separate roles of $n$ and $B$.
+
+(c) Add the model in Example 4, including at least one odd $n$. Compare empirical variances of averages with the formulas for all three models.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+*** (c)

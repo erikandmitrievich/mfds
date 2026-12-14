@@ -1,0 +1,77 @@
+#+title: Ps 12
+#+author: Erik An
+#+email: obluda2173@gmail.com
+#+date: <2026-12-14>
+#+lastmod: <2026-12-14 13:32>
+#+latex: \newpage
+#+latex_header: \setlength{\parindent}{0pt}
+#+latex_header: \setlength{\parskip}{1em}
+#+latex_header: \usepackage{amsmath}
+#+latex_header: \usepackage{amssymb}
+#+latex_header: \usepackage{mathtools}
+#+latex_header: \usepackage{amsthm}
+#+latex_header: \usepackage[margin=1in]{geometry}
+#+options: num:t tags:nil
+#+property: header-args :eval never-export
+#+startup: overview inlineimages
+#+columns: %50ITEM(Item) %8LECTURE_REF(Lecture) %34CUSTOM_ID(ID)
+
+* Problem 1 :limsup:borel_cantelli:uniform_law:
+** Task
+#+begin_quote
+Conceptual: divergent probability sums. On $\Omega = (0, 1]$ with the uniform probability law, consider $A_n = (0, 1/n]$. For $k \in \mathbb{N}$, also set $C_{2k-1} = (0, 1/2]$ and $C_{2k} = (1/2, 1]$.
+
+(a) Compute both probability series and determine both limsup events by checking membership of a fixed $\omega$.
+
+(b) Compute $\mathbb{P}(\bigcup_{n=m}^{\infty} A_n)$ and $\mathbb{P}(\bigcup_{n=m}^{\infty} C_n)$ for every $m \in \mathbb{N}$. Use these calculations to explain why a divergent probability sum alone does not determine the probability of infinitely many occurrences.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 2 :continuity_of_probability:uniform_law:density:
+** Task
+#+begin_quote
+Mathematical: random intervals. Let $U \sim \operatorname{Unif}(0, 1)$. For $n \in \mathbb{N}$, set $A_n = \{ U > 1/(n + 1) \}$ and $C_n = \{ 0 < U \leq 1/(n + 1) \}$.
+
+(a) Find the union of the $A_n$ and intersection of the $C_n$, compute their probabilities, and verify both continuity limits.
+
+(b) Set $A_0 = \emptyset$ and $D_n = A_n \setminus A_{n-1}$. Describe every $D_n$, compute its probability (including $n = 1$), and recover $\mathbb{P}(\bigcup_n A_n)$ by summing the disjoint pieces.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 3 :borel_cantelli:geometric:tail_bound:
+** Task
+#+begin_quote
+Additional mathematical: geometric tail bounds. Let $C > 0$, $q \in (0, 1)$, and let $(A_n)_{n \in \mathbb{N}}$ be events satisfying $\mathbb{P}(A_n) \leq Cq^n$. For $\omega \in \Omega$, define $L(\omega) \coloneqq \sup(\{ n \in \mathbb{N} \mid \omega \in A_n \} \cup \{ 0 \})$, allowing $L = \infty$.
+
+(a) Show that $\{ L \geq m \} = \bigcup_{n=m}^{\infty} A_n$ for every $m \in \mathbb{N}$. Deduce $\mathbb{P}(L \geq m) \leq Cq^m/(1 - q)$ and $\mathbb{P}(L < \infty) = 1$.
+
+(b) Given $\delta \in (0, 1)$, find a sufficient integer $m \geq 1$ for $\mathbb{P}(L \geq m) \leq \delta$. Evaluate your answer for $C = 2$, $q = 1/2$, and $\delta = 0.01$.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
+
+* Problem 4 :simulation:borel_cantelli:tail_bound:
+** Task
+#+begin_quote
+Python: rare-event paths. Use =lecture_12_examples.ipynb= to simulate $B = 10000$ independent paths up to $N = 1000$, with independent indicators of probabilities $1/(n + 1)^2$.
+
+(a) Plot an occurrence raster for 40 paths and the cumulative number of occurrences for several paths. For $m = 1, 5, 10, 20, 50, 100$, estimate the probability of at least one occurrence from $m$ through $N$, and compare it with (4) and the bound $1/m$.
+
+(b) Repeat with $N = 2000$. Derive a bound for the probability of an occurrence beyond the simulated horizon, and use it to explain what a finite path plot establishes about future occurrences.
+#+end_quote
+
+** Solution
+*** (a)
+
+*** (b)
