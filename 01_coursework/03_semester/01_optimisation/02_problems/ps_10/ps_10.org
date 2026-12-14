@@ -2,7 +2,7 @@
 #+author: Erik An
 #+email: obluda2173@gmail.com
 #+date: <2026-12-13>
-#+lastmod: <2026-12-13 10:12>
+#+lastmod: <2026-12-14 12:19>
 #+latex: \newpage
 #+latex_header: \setlength{\parindent}{0pt}
 #+latex_header: \setlength{\parskip}{1em}
@@ -31,9 +31,61 @@ work by hand throughout.
 #+end_quote
 
 ** Solution
+
 *** (a)
 
+|  x | f[x] | 1st | 2nd | 3rd |
+|----+------+-----+-----+-----|
+| -1 |    0 |     |     |     |
+|  0 |    1 |   1 |     |     |
+|  1 |    4 |   3 |   1 |     |
+|  2 |   15 |  11 |   4 |   1 |
+
+\begin{align*}
+f[-1, 0] &= \frac{1 - 0}{0 - (-1)} = 1 \\
+f[0, 1] &= \frac{4 - 1}{1 - 0} = 3 \\
+f[1, 2] &= \frac{15 - 4}{2 - 1} = 11 \\[1ex]
+f[-1, 0, 1] &= \frac{3 - 1}{1 - (-1)} = 1 \\
+f[0, 1, 2] &= \frac{11 - 3}{2 - 0} = 4 \\[1ex]
+f[-1, 0, 1, 2] &= \frac{4 - 1}{2 - (-1)} = 1
+\end{align*}
+
+Coefficients from the diagonal: \(c_0 = 0,\ c_1 = 1,\ c_2 = 1,\ c_3 = 1\).
+
+\begin{align*}
+p(x) &= 0 \cdot 1 + 1 \cdot (x+1) + 1 \cdot (x+1)x + 1 \cdot (x+1)x(x-1) \\
+&= x^3 + x^2 + x + 1
+\end{align*}
+
 *** (b)
+
+\begin{align*}
+p(x) &= x^3 + x^2 + x + 1 \\
+p\left(\frac{1}{2}\right) &= \frac{1}{8} + \frac{1}{4} + \frac{1}{2} + 1 = \frac{15}{8}
+\end{align*}
+
+New row for \((3, 41)\); old entries unchanged:
+
+|  x | f[x] | 1st |  2nd | 3rd | 4th  |
+|----+------+-----+------+-----+------|
+| -1 |    0 |     |      |     |      |
+|  0 |    1 |   1 |      |     |      |
+|  1 |    4 |   3 |    1 |     |      |
+|  2 |   15 |  11 |    4 | 1   |      |
+|  3 |   41 |  26 | 15/2 | 7/6 | 1/24 |
+
+\begin{align*}
+f[2, 3] &= \frac{41 - 15}{3 - 2} = 26 \\
+f[1, 2, 3] &= \frac{26 - 11}{3 - 1} = \frac{15}{2} \\
+f[0, 1, 2, 3] &= \frac{15/2 - 4}{3 - 0} = \frac{7}{6} \\
+f[-1, 0, 1, 2, 3] &= \frac{7/6 - 1}{3 - (-1)} = \frac{1}{24}
+\end{align*}
+
+New Newton coefficient: \(c_4 = \frac{1}{24}\).
+
+\[ p_4(x) = p(x) + \tfrac{1}{24} \cdot (x+1)x(x-1)(x-2) \]
+
+Check: \(p(3) = 40\) and \(\tfrac{1}{24}\cdot 4\cdot 3\cdot 2\cdot 1 = 1\), so \(p_4(3) = 41\).
 
 * Problem 2 :divided_differences:newton_interpolation:horner:programming:
 ** Task
