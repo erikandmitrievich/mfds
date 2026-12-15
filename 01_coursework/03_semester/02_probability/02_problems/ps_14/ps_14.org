@@ -2,7 +2,7 @@
 #+author: Erik An
 #+email: obluda2173@gmail.com
 #+date: <2026-12-14>
-#+lastmod: <2026-12-15 08:50>
+#+lastmod: <2026-12-15 10:40>
 #+latex: \newpage
 #+latex_header: \setlength{\parindent}{0pt}
 #+latex_header: \setlength{\parskip}{1em}
@@ -75,7 +75,7 @@ For each $n \geq 2$, note that $r_n > 0$ since $b > a$, $\gamma > 1$, and $\log 
 
 \[ \mathbb{P}(\vert{}\overline{X}_n - \mu\vert{} \geq r_n) \leq 2 \exp\!\left(-\frac{2 n r_n^2}{(b - a)^2}\right) \]
 
-Substituting $r_n^2 = (b - a)^2 \frac{\gamma \log n}{2n}$ into the exponent:
+Substituting $r_n^2 = (b - a)^2 \dfrac{\gamma \log n}{2n}$ into the exponent:
 
 \[ -\frac{2 n r_n^2}{(b - a)^2} = -\frac{2n}{(b - a)^2} \cdot (b - a)^2 \frac{\gamma \log n}{2n} = -\gamma \log n = \log(n^{-\gamma}) \]
 
@@ -99,7 +99,7 @@ By the First Borel-Cantelli Lemma, $\mathbb{P}(A_n \text{ i.o.}) = 0$. Taking co
 
 \[ \vert{}\overline{X}_n - \mu\vert{} < r_n \]
 
-*Limit of $r_n$:* Since $\frac{\log n}{n} \to 0$ as $n \to \infty$ (by L'Hôpital's rule) and $x \mapsto \sqrt{x}$ is continuous at $0$:
+*Limit of $r_n$:* Since $\dfrac{\log n}{n} \to 0$ as $n \to \infty$ (by L'Hôpital's rule) and $x \mapsto \sqrt{x}$ is continuous at $0$:
 
 \[ \lim_{n \to \infty} r_n = (b - a) \sqrt{\frac{\gamma}{2} \lim_{n \to \infty} \frac{\log n}{n}} = 0 \]
 
